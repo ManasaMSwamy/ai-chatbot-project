@@ -1,0 +1,30 @@
+<!-- templates/chat.html -->
+<!DOCTYPE html>
+<html>
+<head>
+    <title>AI Chatbot</title>
+    <style>
+        body { font-family: Arial; margin: 30px; }
+        #chatbox { border: 1px solid #ccc; padding: 10px; height: 300px; overflow-y: auto; }
+    </style>
+</head>
+<body>
+    <h2>Talk to AI Chatbot</h2>
+    <div id="chatbox"></div>
+    <input id="msg" type="text" placeholder="Type your message..." />
+    <button onclick="send()">Send</button>
+
+    <script>
+        function send() {
+            let msg = document.getElementById("msg").value;
+            document.getElementById("chatbox").innerHTML += "<b>You:</b> " + msg + "<br>";
+            fetch('/get?msg=${msg}')
+            .then(res => res.text())
+            .then(data => {
+                document.getElementById("chatbox").innerHTML += "<b>Bot:</b> " + data + "<br>";
+                document.getElementById("msg").value = "";
+            });
+        }
+    </script>
+</body>
+</html>
