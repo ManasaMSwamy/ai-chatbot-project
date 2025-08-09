@@ -18,7 +18,7 @@
         function send() {
             let msg = document.getElementById("msg").value;
             document.getElementById("chatbox").innerHTML += "<b>You:</b> " + msg + "<br>";
-            fetch('/get?msg=${msg}')
+            fetch(`/get?msg=${msg}`)
             .then(res => res.text())
             .then(data => {
                 document.getElementById("chatbox").innerHTML += "<b>Bot:</b> " + data + "<br>";
